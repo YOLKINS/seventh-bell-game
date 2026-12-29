@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seventh Bell LAN v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/hello"
+    },
+    {
+      "$ref": "#/$defs/act"
+    },
+    {
+      "$ref": "#/$defs/ping"
+    },
+    {
+      "$ref": "#/$defs/pong"
+    },
+    {
+      "$ref": "#/$defs/reject"
+    },
+    {
+      "$ref": "#/$defs/ack"
+    },
+    {
+      "$ref": "#/$defs/view"
+    }
+  ],
+  "$defs": {
+    "hello": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "v",
+        "seat",
+        "key"
+      ],
+      "properties": {
+        "type": {
+          "const": "hello"
+        },
+        "v": {
+          "const": 1
+        },
+        "seat": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "act": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "action",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "act"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    },
+    "ping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "ping"
+        }
+      }
+    },
+    "pong": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "pong"
+        }
+      }
+    },
+    "reject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "reject"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "ack"
+        },
+        "id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "both",
+        "mode",
+        "view"
+      ],
+      "properties": {
+        "type": {
+          "const": "view"
+        },
+        "both": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "night",
+            "demo"
+          ]
+        },
+        "view": {
+          "$ref": "#/$defs/projection"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z",
+        "seat",
+        "hero"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "seat": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "hero": {
+          "enum": [
+            "",
+            "Y",
+            "I",
+            "L",
+            "S",
+            "D",
+            "M",
+            "Z",
+            "G"
+          ]
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z",
+        "id",
+        "target",
+        "label",
+        "hint",
+        "disabled"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "label": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "string"
+        }
+      }
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat",
+        "hero",
+        "partner",
+        "node",
+        "area",
+        "title",
+        "text",
+        "goal",
+        "thought",
+        "hint",
+        "coins",
+        "hp",
+        "inventory",
+        "journal",
+        "ready",
+        "waiting",
+        "can_move",
+        "private",
+        "end",
+        "actions",
+        "walk",
+        "actors",
+        "world",
+        "water",
+        "feeling"
+      ],
+      "properties": {
+        "seat": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "hero": {
+          "enum": [
+            "",
+            "Y",
+            "I",
+            "L",
+            "S",
+            "D",
+            "M",
+            "Z",
+            "G"
+          ]
+        },
+        "partner": {
+          "enum": [
+            "",
+            "Y",
+            "I",
+            "L",
+            "S",
+            "D",
+            "M",
+            "Z",
+            "G"
+          ]
+        },
+        "node": {
+          "type": "string",
+          "pattern": "^[OMTPRCUBD][0-9]{2}$"
+        },
+        "area": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "thought": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "coins": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "journal": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "waiting": {
+          "type": "boolean"
+        },
+        "can_move": {
+          "type": "boolean"
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "end": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "walk": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actor"
+          }
+        },
+        "world": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "water": {
+          "type": "string"
+        },
+        "feeling": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

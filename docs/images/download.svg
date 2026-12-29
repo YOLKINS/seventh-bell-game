@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="60" viewBox="0 0 352 60" role="img" aria-labelledby="label">
+  <title id="label">Скачать игру для Mac</title>
+  <rect width="352" height="60" rx="11" fill="#efbd7b"/>
+  <rect x="4.5" y="4.5" width="343" height="51" rx="7" fill="none" stroke="#ac733e"/>
+  <g fill="none" stroke="#0b2026" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 18v16m-7-7 7 7 7-7m-18 8v5h22v-5"/>
+  </g>
+  <text x="192" y="37.5" text-anchor="middle" fill="#0b2026" font-size="21" font-family="system-ui, sans-serif" font-weight="600">Скачать игру для Mac</text>
+</svg>

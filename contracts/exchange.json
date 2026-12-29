@@ -1,0 +1,40 @@
+{
+  "entry": {
+    "type": "hello",
+    "seat": 0,
+    "key": "synthetic-local-key",
+    "v": 1
+  },
+  "step": {
+    "type": "act",
+    "action": "reply1",
+    "target": "O01:0:0",
+    "id": "q1"
+  },
+  "refused": [
+    {
+      "type": "hello",
+      "key": "synthetic-local-key",
+      "seat": 0,
+      "v": 999
+    },
+    {
+      "type": "hello",
+      "key": "synthetic-local-key",
+      "seat": 1.5,
+      "v": 1
+    },
+    {
+      "type": "hello",
+      "seat": 0,
+      "key": "synthetic-local-key",
+      "v": 1,
+      "owner": true
+    }
+  ],
+  "ok": {
+    "type": "ack",
+    "id": "q1",
+    "message": ""
+  }
+}
